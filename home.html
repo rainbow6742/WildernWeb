@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wildern — Official 2D Game Download</title>
+  <style>
+    :root {
+      --bg-dark: #0f1712;
+      --bg-card: #18241d;
+      --accent: #38a169;
+      --accent-hover: #2f855a;
+      --text-main: #f0f4f1;
+      --text-muted: #c2d4c9;
+      --border: #2a3d32;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 8%;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 18, 0.92);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(8px);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      margin-left: 1.75rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 6.5rem 8% 5.5rem;
+      background:
+        linear-gradient(to bottom, rgba(15, 23, 18, 0.45) 0%, rgba(15, 23, 18, 0.72) 65%, var(--bg-dark) 100%),
+        url("bg.png") center/cover no-repeat;
+      image-rendering: pixelated;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.25rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 1rem;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 2.25rem;
+      font-size: 1.15rem;
+      color: #eef5f0;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background-color: var(--accent);
+      color: #fff;
+      padding: 0.95rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.2s, transform 0.15s;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      background-color: rgba(24, 36, 29, 0.9);
+      color: var(--text-main);
+      padding: 0.95rem 1.75rem;
+      font-size: 1.05rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .version-note {
+      margin-top: 1rem;
+      font-size: 0.875rem;
+      color: #dce8e0;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+    }
+
+    section {
+      padding: 4rem 8%;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 1.85rem;
+      margin-bottom: 1.75rem;
+      text-align: center;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+    }
+
+    .card h3 {
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .controls-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .control-item {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    kbd {
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-bottom-width: 3px;
+      border-radius: 5px;
+      padding: 0.3rem 0.65rem;
+      font-family: monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .install-steps {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2rem 2.5rem;
+      max-width: 750px;
+      margin: 0 auto;
+    }
+
+    .install-steps ol {
+      padding-left: 1.25rem;
+      color: var(--text-muted);
+    }
+
+    .install-steps li {
+      margin-bottom: 0.75rem;
+    }
+
+    .install-steps strong {
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2.5rem 8%;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Wildern</div>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#controls">Controls</a>
+      <a href="#install">How to Play</a>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Explore. Build. Survive.</h1>
+    <p>
+      Dive into <strong>Wildern</strong>—a 2D block sandbox adventure where you mine terrain, build structures, survive dynamic day and rain cycles, and play solo or with friends.
+    </p>
+    <div class="cta-group">
+      <a class="btn-primary" href="https://github.com">
+        &#11015; Download Wildern.exe (Windows)
+      </a>
+      <a class="btn-secondary" href="https://github.com" target="_blank" rel="noopener">
+        View All Releases
+      </a>
+    </div>
+    <div class="version-note">Windows 10/11 (64-bit) &bull; Direct download from GitHub Releases</div>
+  </div>
+
+  <section id="features">
+    <h2>Game Features</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>2D Block World</h3>
+        <p>Explore side-scrolling pixel terrain with grass, dirt, stone layers, trees, water, and wildflowers.</p>
+      </div>
+      <div class="card">
+        <h3>Day &amp; Weather Cycles</h3>
+        <p>Experience changing skies, dynamic rainstorms, and survival health management as you explore.</p>
+      </div>
+      <div class="card">
+        <h3>Persistent Worlds</h3>
+        <p>Create and save multiple worlds locally. Downloading a newer Wildern.exe keeps all your existing worlds safe.</p>
+      </div>
+      <div class="card">
+        <h3>Multiplayer Ready</h3>
+        <p>Host a world on your machine or join a friend's server using an IP/domain, port, and server PIN.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls">
+    <h2>Basic Controls</h2>
+    <div class="controls-box">
+      <div class="control-item"><kbd>A D</kbd> / <kbd>&larr; &rarr;</kbd> <span>Move Left / Right</span></div>
+      <div class="control-item"><kbd>W</kbd> / <kbd>Space</kbd> <span>Jump</span></div>
+      <div class="control-item"><kbd>Left Click</kbd> <span>Mine / Break Block</span></div>
+      <div class="control-item"><kbd>Right Click</kbd> <span>Place Block</span></div>
+      <div class="control-item"><kbd>1 – 9</kbd> <span>Select Hotbar Slot</span></div>
+      <div class="control-item"><kbd>Esc</kbd> <span>Pause / Settings</span></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2>How to Install &amp; Update</h2>
+    <div class="install-steps">
+      <ol>
+        <li><strong>Download:</strong> Click the green <strong>Download Wildern.exe</strong> button above.</li>
+        <li><strong>Create a Folder:</strong> Move <code>Wildern.exe</code> into its own folder (for example, <code>C:\Games\Wildern\</code>) so your <code>worlds</code> folder stays organized.</li>
+        <li><strong>Run the Game:</strong> Double-click <code>Wildern.exe</code>. If Windows SmartScreen appears, click <em>More info &rarr; Run anyway</em>.</li>
+        <li><strong>Updating Later:</strong> Download the newest <code>Wildern.exe</code> and replace the old file in the same folder—your saved worlds will load automatically.</li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    <p>Created by <a href="https://github.com" target="_blank" rel="noopener">rainbow6742</a> &bull; Hosted on Cloudflare Pages</p>
+  </footer>
+
+</body>
+</html>
