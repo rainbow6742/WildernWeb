@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wildern</title>
+  <title>Wildern2.5D</title>
   <style>
     :root {
       --bg-dark: #0f1712;
@@ -180,7 +180,7 @@
       border-radius: 10px;
       padding: 2rem;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1.25rem;
     }
 
@@ -197,6 +197,7 @@
       border-radius: 5px;
       padding: 0.3rem 0.65rem;
       font-family: monospace;
+      white-space: nowrap;
       font-size: 0.95rem;
       font-weight: 700;
       color: var(--text-main);
@@ -241,23 +242,23 @@
 <body>
 
   <header>
-    <div class="logo">Wildern</div>
+    <div class="logo">Wildern2.5D</div>
     <nav>
       <a href="#features">Features</a>
       <a href="#controls">Controls</a>
       <a href="#install">How to Play</a>
-      <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/rainbow6742/Wildern2.5D" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </header>
 
   <div class="hero">
-    <h1>Explore. Build. Survive.</h1>
+    <h1>Gather. Build. Farm.</h1>
     <p>
-      Dive into <strong>Wildern</strong>—a 2D block sandbox adventure where you mine terrain, build structures, survive dynamic day and rain cycles, and play solo or with friends.
+      <strong>Wildern2.5D</strong> is a cozy farming and block-building game on a pixel-art island. Chop trees, mine stone, craft tools, build your own house, and grow your first turnips.
     </p>
     <div class="cta-group">
-      <a class="btn-primary" href="https://github.com/rainbow6742/Wildern2.5D/releases/download/v0.5.0/Wildern-v0.5.0.exe">
-        &#11015; Download Wildern.exe (Windows)
+      <a class="btn-primary" id="download" href="https://github.com/rainbow6742/Wildern2.5D/releases/download/v0.5.0/Wildern-v0.5.0.exe">
+        <span>&#11015; Download Wildern <span id="version">v0.5.0</span> (Windows)</span>
       </a>
       <a class="btn-secondary" href="https://github.com/rainbow6742/Wildern2.5D/releases/" target="_blank" rel="noopener">
         View All Releases
@@ -269,20 +270,28 @@
     <h2>Game Features</h2>
     <div class="grid">
       <div class="card">
-        <h3>2D Block World</h3>
-        <p>Explore side-scrolling pixel terrain with grass, dirt, stone layers, trees, water, and wildflowers.</p>
+        <h3>Your Own Island</h3>
+        <p>Every world is a generated island of beaches, meadows, hills, and trees. Type any name to get its own island, and preview it before you start.</p>
       </div>
       <div class="card">
-        <h3>Day &amp; Weather Cycles</h3>
-        <p>Experience changing skies, dynamic rainstorms, and survival health management as you explore.</p>
+        <h3>Gather &amp; Craft</h3>
+        <p>Start with just an axe. Chop trees, break boulders, and dig up soil and sand, then craft planks, stairs, slabs, and better tools.</p>
       </div>
       <div class="card">
-        <h3>Persistent Worlds</h3>
-        <p>Create and save multiple worlds locally. Downloading a newer Wildern.exe keeps all your existing worlds safe.</p>
+        <h3>Build in 3D</h3>
+        <p>Stack blocks into walls, floors, and roofs in a real 3D world. Walk inside and the roof and front walls clear away so you can see your room.</p>
       </div>
       <div class="card">
-        <h3>Multiplayer Ready</h3>
-        <p>Host a world on your machine or join a friend's server using an IP/domain, port, and server PIN.</p>
+        <h3>Farm the Land</h3>
+        <p>Find turnip seeds in tall grass, till the soil, and keep your crops watered. Sleep in the bed to start the next day and watch them grow.</p>
+      </div>
+      <div class="card">
+        <h3>Two Views</h3>
+        <p>Play in the classic flat view, or press C for a perspective camera. Picture mode hides the interface for clean screenshots.</p>
+      </div>
+      <div class="card">
+        <h3>Saved Worlds</h3>
+        <p>Keep as many worlds as you like. The game saves when you sleep and from the pause menu.</p>
       </div>
     </div>
   </section>
@@ -290,30 +299,56 @@
   <section id="controls">
     <h2>Basic Controls</h2>
     <div class="controls-box">
-      <div class="control-item"><kbd>A D</kbd> / <kbd>&larr; &rarr;</kbd> <span>Move Left / Right</span></div>
-      <div class="control-item"><kbd>W</kbd> / <kbd>Space</kbd> <span>Jump</span></div>
-      <div class="control-item"><kbd>Left Click</kbd> <span>Mine / Break Block</span></div>
-      <div class="control-item"><kbd>Right Click</kbd> <span>Place Block</span></div>
-      <div class="control-item"><kbd>1 – 9</kbd> <span>Select Hotbar Slot</span></div>
-      <div class="control-item"><kbd>Esc</kbd> <span>Pause / Settings</span></div>
+      <div class="control-item"><kbd>W A S D</kbd> <span>Walk</span></div>
+      <div class="control-item"><kbd>Space</kbd> <span>Jump</span></div>
+      <div class="control-item"><kbd>E</kbd> <span>Use What Is Nearby</span></div>
+      <div class="control-item"><kbd>Left Click</kbd> <span>Use Tool / Pick Up</span></div>
+      <div class="control-item"><kbd>Right Click</kbd> <span>Place Block / Plant</span></div>
+      <div class="control-item"><kbd>R</kbd> <span>Turn Block</span></div>
+      <div class="control-item"><kbd>1 – 9</kbd> / <kbd>Wheel</kbd> <span>Choose Item</span></div>
+      <div class="control-item"><kbd>Q</kbd> <span>Crafting</span></div>
+      <div class="control-item"><kbd>I</kbd> <span>Bag</span></div>
+      <div class="control-item"><kbd>C</kbd> <span>Change View</span></div>
+      <div class="control-item"><kbd>P</kbd> <span>Picture Mode</span></div>
+      <div class="control-item"><kbd>H</kbd> <span>Show All Controls</span></div>
+      <div class="control-item"><kbd>Esc</kbd> <span>Menu / Save</span></div>
     </div>
   </section>
 
   <section id="install">
-    <h2>How to Install &amp; Update</h2>
+    <h2>How to Play &amp; Update</h2>
     <div class="install-steps">
       <ol>
-        <li><strong>Download:</strong> Click the green <strong>Download Wildern.exe</strong> button above.</li>
-        <li><strong>Create a Folder:</strong> Move <code>Wildern.exe</code> into its own folder (for example, <code>C:\Games\Wildern\</code>) so your <code>worlds</code> folder stays organized.</li>
-        <li><strong>Run the Game:</strong> Double-click <code>Wildern.exe</code>. If Windows SmartScreen appears, click <em>More info &rarr; Run anyway</em>.</li>
-        <li><strong>Updating Later:</strong> Download the newest <code>Wildern.exe</code> and replace the old file in the same folder—your saved worlds will load automatically.</li>
+        <li><strong>Download:</strong> Click the green <strong>Download Wildern</strong> button above. The game is a single file, with nothing to install.</li>
+        <li><strong>Run the Game:</strong> Double-click <code id="exe-name">Wildern-v0.5.0.exe</code>. If Windows SmartScreen appears, click <em>More info &rarr; Run anyway</em>.</li>
+        <li><strong>Start a World:</strong> Choose <em>New world</em>, type a name or press <em>Random</em>, and press <em>Start</em> when you like the island.</li>
+        <li><strong>Save Before You Quit:</strong> Sleep in the bed, or press <kbd>Esc</kbd> and choose <em>Save and quit to title</em>. Closing the window loses anything since your last save.</li>
+        <li><strong>Updating Later:</strong> Download the newest version and run it. Your worlds are stored in your Windows user folder, not beside the game, so they load automatically and you can delete the old file.</li>
       </ol>
     </div>
   </section>
 
   <footer>
-    <p>Created by <a href="https://github.com" target="_blank" rel="noopener">rainbow6742</a> &bull; Hosted on Cloudflare Pages</p>
+    <p>Created by <a href="https://github.com/rainbow6742" target="_blank" rel="noopener">rainbow6742</a> &bull; Hosted on Cloudflare Pages</p>
   </footer>
+
+  <script>
+    // Shows the newest GitHub release. If this fails, the version written in the page stays.
+    (async () => {
+      try {
+        const response = await fetch("https://api.github.com/repos/rainbow6742/Wildern2.5D/releases/latest");
+        if (!response.ok) return;
+        const release = await response.json();
+        const exe = release.assets.find((asset) => asset.name.endsWith(".exe"));
+        if (!exe) return;
+        document.getElementById("download").href = exe.browser_download_url;
+        document.getElementById("version").textContent = release.tag_name;
+        document.getElementById("exe-name").textContent = exe.name;
+      } catch {
+        // Offline or blocked: keep the written version.
+      }
+    })();
+  </script>
 
 </body>
 </html>
